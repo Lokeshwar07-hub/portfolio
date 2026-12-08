@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -15,33 +16,46 @@ const terminalMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://yashmaheshwari.is-a.dev";
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: {
+      url: "/apple-touch-icon.png",
+      type: "image/png",
+      sizes: "180x180",
+    },
+  },
+  manifest: "/site.webmanifest",
   title: {
-    default: "Lokeshwar Sikarwar | Software Developer — Fullstack , Backend",
+    default: "Lokeshwar Sikarwar | Software Developer — Fullstack, Backend",
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
   alternates: {
-    canonical: "/",
+    ...(SITE_URL ? { canonical: "/" } : {}),
   },
   openGraph: {
-    title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    title: `${DATA.name} | Software Developer`,
     description: DATA.description,
-    url: SITE_URL,
+    ...(SITE_URL ? { url: SITE_URL } : {}),
     siteName: `${DATA.name}`,
     locale: "en_US",
     type: "website",
-    images: [
+    ...(SITE_URL ? { images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Yash Maheshwari — AI/ML Engineer portfolio",
+        alt: `${DATA.name} — Software Developer portfolio`,
       },
-    ],
+    ] } : {}),
   },
   robots: {
     index: true,
@@ -55,9 +69,9 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Yash Maheshwari | AI/ML Engineer — Agentic AI, RAG & Backend",
+    title: `${DATA.name} | Software Developer`,
     card: "summary_large_image",
-    images: ["/og-image.jpg"],
+    ...(SITE_URL ? { images: ["/og-image.jpg"] } : {}),
   },
   verification: {
     google: "",
@@ -88,15 +102,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Yash Maheshwari",
-              jobTitle: "AI/ML Engineer",
-              alumniOf: "Manipal University Jaipur",
-              sameAs: [
-                "https://github.com/ApexYash11",
-                "https://linkedin.com/in/yash-maheshwari-3b891a307",
-                "https://x.com/YashMah11",
-                "https://instagram.com/yash_maheshwari_11",
-              ],
+              name: DATA.name,
+              jobTitle: "Software Developer",
+              ...(SITE_URL ? { url: SITE_URL } : {}),
+              sameAs: Object.values(DATA.contact.social).map((social) => social.url),
             }),
           }}
         />

@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DATA } from "@/data/resume";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const alt = "Blog";
 export const size = {
@@ -106,8 +107,9 @@ export default async function Image() {
         const fontData = await getFontData();
         const title = "Blog";
         const description = "Thoughts on software development, life, and more.";
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
+        const siteUrl = getSiteUrl();
+        const imageUrl = DATA.avatarUrl && siteUrl
+            ? new URL(DATA.avatarUrl, siteUrl).toString()
             : undefined;
         const showAvatar = imageUrl && !imageUrl.startsWith("http://localhost");
 

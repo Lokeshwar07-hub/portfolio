@@ -11,6 +11,7 @@ import { extractToc, readMarkdownFile } from "@/lib/article-markdown";
 import { MarkdownRenderer } from "@/components/mdx/markdown-renderer";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { join } from "path";
+import { getSiteUrl } from "@/lib/site-url";
 
 const DOC_BACKED_BLOGS: Record<string, string> = {
   "deep-agents": join("old-site", "docs", "deepagents", "deep_agents_complete.md"),
@@ -54,6 +55,8 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post;
+  const siteUrl = getSiteUrl();
+  const imageUrl = image && siteUrl ? new URL(image, siteUrl).toString() : undefined;
 
   return {
     title,
@@ -66,22 +69,14 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `${DATA.url}/blog/${slug}`,
-      ...(image && {
-        images: [
-          {
-            url: `${DATA.url}${image}`,
-          },
-        ],
-      }),
+      ...(siteUrl ? { url: `${siteUrl}/blog/${slug}` } : {}),
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image && {
-        images: [`${DATA.url}${image}`],
-      }),
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }
@@ -94,6 +89,7 @@ export default async function Blog({
   }>;
 }) {
   const { slug } = await params;
+  const siteUrl = getSiteUrl();
   const sortedPosts = getSortedPosts();
   const currentIndex = sortedPosts.findIndex(
     (p) => p._meta.path.replace(/\.mdx$/, "") === slug
@@ -116,6 +112,9 @@ export default async function Blog({
   const getSlug = (post: (typeof sortedPosts)[0]) =>
     post._meta.path.replace(/\.mdx$/, "");
 
+  const blogImage = siteUrl
+    ? new URL(post.image ?? `/blog/${slug}/opengraph-image`, siteUrl).toString()
+    : undefined;
   const jsonLdContent = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -123,10 +122,8 @@ export default async function Blog({
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     description: post.summary,
-    image: post.image
-      ? `${DATA.url}${post.image}`
-      : `${DATA.url}/blog/${slug}/opengraph-image`,
-    url: `${DATA.url}/blog/${slug}`,
+    ...(blogImage ? { image: blogImage } : {}),
+    ...(siteUrl ? { url: `${siteUrl}/blog/${slug}` } : {}),
     author: {
       "@type": "Person",
       name: DATA.name,

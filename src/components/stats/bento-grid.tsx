@@ -1,231 +1,248 @@
-
-/* eslint-disable @next/next/no-img-element */
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import snapshotJson from "@/data/github-stats.json";
-import { Code2 } from "lucide-react";
+import {
+  activityColors,
+  getActivityColor,
+  normalizeSubmissionCount,
+  zeroActivityColor,
+} from "@/lib/leetcode-activity.mjs";
+import leetCodeStatsJson from "@/data/leetcode-stats.json";
 
+type LeetCodeActivityDay = {
+  date: string;
+  count: number | string;
+};
 
-interface GithubSnapshot {
+const leetCodeStats = leetCodeStatsJson as {
   username: string;
-  displayName: string;
-  followers?: number;
-  totalStars: number;
-  contributions?: {
-    totalContributions: number;
-    totalPullRequests?: number;
-    totalIssues?: number;
-    weeks: { days: { date: string; count: number }[] }[];
-  } | null;
-  languages: { name: string; percentage: number; color: string }[];
-}
-
-const snapshot = snapshotJson as GithubSnapshot;
+  totalSolved: number | null;
+  ranking: number | null;
+  avatarUrl?: string | null;
+  generatedAt: string | null;
+  activity?: LeetCodeActivityDay[] | null;
+};
 
 const tileBase =
   "group relative flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card/40 p-4 transition-all duration-300 hover:border-primary/40 hover:bg-card/70 hover:shadow-[0_0_24px_-8px] hover:shadow-primary/30";
 
-function heatmapLevel(count: number) {
-  if (count <= 0) return "bg-foreground/[0.06]";
-  if (count <= 2) return "bg-primary/30";
-  if (count <= 5) return "bg-primary/55";
-  if (count <= 9) return "bg-primary/80";
-  return "bg-primary";
+const updatedDate = leetCodeStats.generatedAt
+  ? new Date(leetCodeStats.generatedAt)
+  : null;
+const formattedUpdatedDate =
+  updatedDate && Number.isFinite(updatedDate.getTime())
+    ? new Intl.DateTimeFormat("en", {
+        dateStyle: "medium",
+        timeZone: "UTC",
+      }).format(updatedDate)
+    : null;
+
+function makeWeeks(activity: LeetCodeActivityDay[]) {
+  const leadingDays = new Date(`${activity[0].date}T00:00:00.000Z`).getUTCDay();
+  const trailingDays = (7 - ((leadingDays + activity.length) % 7)) % 7;
+  const paddedDays: (LeetCodeActivityDay | null)[] = [
+    ...Array.from({ length: leadingDays }, () => null),
+    ...activity,
+    ...Array.from({ length: trailingDays }, () => null),
+  ];
+
+  const weeks = Array.from(
+    { length: paddedDays.length / 7 },
+    (_, weekIndex) => paddedDays.slice(weekIndex * 7, weekIndex * 7 + 7),
+  );
+  const monthLabels = new Map<number, string>();
+
+  weeks.forEach((week, weekIndex) => {
+    const firstDay = week.find((day): day is LeetCodeActivityDay => day !== null);
+    if (!firstDay) return;
+
+    const monthStart = week.find(
+      (day): day is LeetCodeActivityDay => day !== null && day.date.endsWith("-01"),
+    );
+    if (monthStart || weekIndex === 0) {
+      const labelDay = monthStart ?? firstDay;
+      const date = new Date(`${labelDay.date}T00:00:00.000Z`);
+      monthLabels.set(
+        weekIndex,
+        new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" }).format(date),
+      );
+    }
+  });
+
+  return { weeks, monthLabels };
 }
 
-function Heatmap({
-  contributions,
-}: {
-  contributions: NonNullable<GithubSnapshot["contributions"]>;
-}) {
-  const weeks = contributions.weeks.slice(-40);
+function ActivityHeatmap({ activity }: { activity: LeetCodeActivityDay[] }) {
+  const { weeks, monthLabels } = makeWeeks(activity);
+  const gridColumns = `repeat(${weeks.length}, minmax(0, 1fr))`;
+  const gridMinWidth = `${weeks.length * 10 + (weeks.length - 1) * 3}px`;
 
   return (
-    <div className="flex-1 min-h-0 flex items-center">
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium">Submission activity</p>
+        <span className="text-xs text-muted-foreground">Last 365 days</span>
+      </div>
+
       <div
-        className="grid grid-flow-col grid-rows-7 gap-[2px] w-full"
-        aria-label={`Contribution heatmap, ${contributions.totalContributions} contributions in the last year`}
+        className="overflow-x-auto rounded-lg border border-border/60 bg-background/30 p-3"
+        role="region"
+        tabIndex={0}
+        aria-label="LeetCode submissions over the last 365 days. Scroll horizontally to view the full calendar."
       >
-        {weeks.map((week, weekIndex) =>
-          week.days.map((day, dayIndex) => (
-            <div
-              key={`${weekIndex}-${dayIndex}`}
-              title={`${day.count} contributions on ${day.date}`}
-              className={cn(
-                "aspect-square rounded-[2px]",
-                heatmapLevel(day.count),
-              )}
-            />
-          )),
-        )}
+        <div className="w-full space-y-1.5" style={{ minWidth: gridMinWidth }}>
+          <div
+            className="grid w-full gap-x-[3px]"
+            style={{ gridTemplateColumns: gridColumns }}
+            aria-hidden="true"
+          >
+            {weeks.map((_, weekIndex) => (
+              <span
+                key={weekIndex}
+                className="whitespace-nowrap text-[10px] leading-3 text-muted-foreground"
+              >
+                {monthLabels.get(weekIndex) ?? ""}
+              </span>
+            ))}
+          </div>
+
+          <div
+            className="grid w-full gap-x-[3px]"
+            style={{ gridTemplateColumns: gridColumns }}
+          >
+            {weeks.map((week, weekIndex) => (
+              <div
+                key={weekIndex}
+                className="grid justify-items-center gap-y-[3px]"
+                style={{ gridTemplateRows: "repeat(7, 10px)" }}
+              >
+                {week.map((day, dayIndex) => {
+                  if (!day) {
+                    return (
+                      <span
+                        key={`empty-${weekIndex}-${dayIndex}`}
+                        aria-hidden="true"
+                        className="size-[10px] rounded-[2px] border border-transparent bg-transparent"
+                        style={{ width: 10, height: 10 }}
+                      />
+                    );
+                  }
+
+                  const count = normalizeSubmissionCount(day.count);
+                  const label = `${day.date}: ${count} ${count === 1 ? "submission" : "submissions"}`;
+                  return (
+                    <span
+                      key={day.date}
+                      role="img"
+                      title={label}
+                      aria-label={label}
+                      className="size-[10px] rounded-[2px] border border-border/70"
+                      style={{
+                        width: 10,
+                        height: 10,
+                        backgroundColor: getActivityColor(count),
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end gap-1.5 text-[10px] text-muted-foreground" aria-hidden="true">
+        <span>Less</span>
+        <span
+          className="size-[10px] rounded-[2px] border border-border/70"
+          style={{ backgroundColor: zeroActivityColor }}
+        />
+        {activityColors.map((color) => (
+          <span
+            key={color}
+            className="size-[10px] rounded-[2px] border border-border/70"
+            style={{ backgroundColor: color }}
+          />
+        ))}
+        <span>More</span>
       </div>
     </div>
   );
 }
 
-function StatDot({
-  color,
-  label,
-  value,
-}: {
-  color: string;
-  label: string;
-  value: number;
-}) {
-  return (
-    <span className="flex items-center gap-1.5 text-xs">
-      <span
-        className="size-2 rounded-full"
-        style={{ backgroundColor: color }}
-        aria-hidden
-      />
-      <span className="text-muted-foreground">{label}:</span>
-      <span className="font-semibold tabular-nums">{value}</span>
-    </span>
-  );
-}
-
-function GithubTile() {
-  const { contributions } = snapshot;
-
-  return (
-    <a
-      href={`https://github.com/${snapshot.username}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(tileBase, "gap-3 min-h-[280px]")}
-    >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.05] via-transparent to-transparent" />
-
-      {/* GitHub Profile */}
-      <div className="relative flex items-center gap-3">
-        <img
-          src={`https://github.com/${snapshot.username}.png`}
-          alt={snapshot.displayName}
-          className="size-10 rounded-full ring-2 ring-border object-cover"
-        />
-
-        <div className="min-w-0">
-          <p className="text-sm font-semibold leading-tight truncate">
-            {snapshot.displayName}
-          </p>
-
-          <p className="text-xs text-muted-foreground truncate">
-            @{snapshot.username}
-          </p>
-        </div>
-      </div>
-
-      {/* Contribution Heatmap */}
-      {contributions ? (
-        <Heatmap contributions={contributions} />
-      ) : (
-        <div className="flex min-h-[76px] items-center justify-center rounded-md bg-foreground/[0.03] text-xs text-muted-foreground">
-          Contribution activity unavailable
-        </div>
-      )}
-
-      {/* GitHub Statistics */}
-      <div className="relative grid grid-cols-2 gap-x-3 gap-y-1.5">
-        <StatDot
-          color="#f87171"
-          label="Stars"
-          value={snapshot.totalStars}
-        />
-
-        <StatDot
-          color="#c084fc"
-          label="Followers"
-          value={snapshot.followers ?? 0}
-        />
-
-        <StatDot
-          color="#60a5fa"
-          label="PRs"
-          value={contributions?.totalPullRequests ?? 0}
-        />
-
-        <StatDot
-          color="#e5e7eb"
-          label="Issues"
-          value={contributions?.totalIssues ?? 0}
-        />
-      </div>
-
-      {/* Programming Languages */}
-      {snapshot.languages.length > 0 && (
-        <div className="relative flex h-1.5 w-full overflow-hidden rounded-full">
-          {snapshot.languages
-            .filter((language) => language.percentage > 0)
-            .slice(0, 6)
-            .map((language) => (
-              <div
-                key={language.name}
-                style={{
-                  width: `${language.percentage}%`,
-                  backgroundColor: language.color,
-                }}
-                title={`${language.name}: ${language.percentage}%`}
-              />
-            ))}
-        </div>
-      )}
-    </a>
-  );
-}
-
 function LeetCodeTile() {
+  const activity = Array.isArray(leetCodeStats.activity)
+    ? leetCodeStats.activity
+    : null;
+
   return (
-    <a
-      href="https://leetcode.com/u/lokeshwarrrrr/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        tileBase,
-        "justify-center gap-8 min-h-[280px] p-6",
-      )}
-    >
-      <div className="flex items-center gap-3">
-        <div className="flex size-11 items-center justify-center rounded-lg border border-border bg-background/50">
-          <Code2 className="size-5 text-primary" />
-        </div>
+    <div className={cn(tileBase, "mx-auto w-full max-w-3xl gap-6 p-5 sm:p-7")}>
+      <a
+        href={`https://leetcode.com/u/${leetCodeStats.username}/`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${leetCodeStats.username}'s LeetCode profile`}
+        className="flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Avatar className="size-11 rounded-lg border border-border bg-background/50">
+          <AvatarImage
+            src={leetCodeStats.avatarUrl ?? undefined}
+            alt={`${leetCodeStats.username} profile avatar`}
+          />
+          <AvatarFallback className="rounded-lg text-sm font-semibold text-primary">
+            {leetCodeStats.username.slice(0, 2).toUpperCase()}
+          </AvatarFallback>
+        </Avatar>
 
         <div className="min-w-0">
           <p className="text-lg font-semibold">LeetCode</p>
-          <p className="text-xs text-muted-foreground">
-            @lokeshwarrrrr
+          <p className="text-xs text-muted-foreground">@{leetCodeStats.username}</p>
+        </div>
+        <span className="ml-auto text-xs text-muted-foreground">View profile ↗</span>
+      </a>
+
+      <div className="grid grid-cols-2 gap-4 border-y border-border/60 py-4">
+        <div>
+          <p className="text-3xl font-bold tabular-nums">
+            {leetCodeStats.totalSolved ?? "—"}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {leetCodeStats.totalSolved === null
+              ? "Problems solved unavailable"
+              : "Problems Solved"}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-3xl font-bold tabular-nums">
+            {leetCodeStats.ranking === null
+              ? "—"
+              : leetCodeStats.ranking.toLocaleString()}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {leetCodeStats.ranking === null ? "Global rank unavailable" : "Global Rank"}
           </p>
         </div>
       </div>
 
-      
-
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <p className="text-3xl font-bold tabular-nums">79</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Problems Solved
-          </p>
-        </div>
-
-        <div>
-          <p className="text-3xl font-bold tabular-nums">2.0M</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Global Rank
-          </p>
-        </div>
-      </div>
+      {activity ? (
+        <ActivityHeatmap activity={activity} />
+      ) : (
+        <p className="rounded-lg border border-border/60 bg-background/30 p-4 text-sm text-muted-foreground">
+          Submission activity is temporarily unavailable.
+        </p>
+      )}
 
       <p className="mt-auto text-xs text-muted-foreground">
-        View full LeetCode profile ↗
+        Build-time snapshot
+        {formattedUpdatedDate ? ` · Updated ${formattedUpdatedDate}` : " · Statistics unavailable"}
       </p>
-    </a>
+    </div>
   );
 }
 
 export default function BentoGrid() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
-      <GithubTile />
+    <div className="grid grid-cols-1 items-stretch gap-3">
       <LeetCodeTile />
     </div>
   );

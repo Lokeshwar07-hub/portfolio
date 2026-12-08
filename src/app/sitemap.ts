@@ -1,14 +1,16 @@
 import { MetadataRoute } from "next";
 import { allPosts } from "content-collections";
 import { getAllCaseStudySlugs } from "@/data/case-studies";
+import { getSiteUrl } from "@/lib/site-url";
 
-const base = "https://yashmaheshwari.is-a.dev";
+const base = getSiteUrl();
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const caseSlugs = getAllCaseStudySlugs();
+  if (!base) return [];
 
   return [
     {

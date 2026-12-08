@@ -19,7 +19,6 @@ import { FaBrain, FaChartBar, FaChartLine, FaComments, FaFlag, FaLanguage, FaPuz
 export const DATA = {
   name: "Lokeshwar Sikarwar",
   initials: "LS",
-  url: "http://localhost:3000",
   location: "INDIA / Open to Remote",
   locationLink: "https://www.google.com/maps/place/India",
   description:
@@ -43,6 +42,7 @@ export const DATA = {
     { name: "SQL", icon: Postgresql, color: "#336791" },
     { name: "Java", icon: Java, color: "#F89820" },
     { name: "Python", icon: Python, color: "#3776AB" },
+    { name: "FastAPI", icon: SiFastapi, color: "#009688" },
     { name: "Git", icon: SiGit, color: "#F05032" },
     { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
     { name: "VS Code", icon: VscVscode, color: "#007ACC" },
