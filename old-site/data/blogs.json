@@ -1,0 +1,35 @@
+[
+    {
+        "id": "deep-agents",
+        "title": "Deep Agents: Why Most AI Agents Are Shallow",
+        "date": "Jan 24, 2025",
+        "readTime": "22 min read",
+        "excerpt": "A complete guide to building AI agents that actually plan, delegate, and remember. Learn the architecture behind Claude Code, Deep Research, and how to build production-ready deep agents.",
+        "image": "./assets/images-deep-agents/cover_photo.png",
+        "link": "./blogs/deep-agents.html",
+        "featured": true,
+        "tags": ["AI Agents", "LangChain", "LLMOps"]
+    },
+    {
+        "id": "mcp",
+        "title": "Model Context Protocol: The Universal Bridge for AI",
+        "date": "Jan 28, 2025",
+        "readTime": "18 min read",
+        "excerpt": "Discover how MCP simplifies AI integrations and solves the NxM integration problem. Learn the three-layer architecture, master tools vs resources, and implement MCP in your applications.",
+        "image": "./assets/images-mcp/MCP_hero.png",
+        "link": "./blogs/mcp.html",
+        "featured": true,
+        "tags": ["MCP", "Integrations", "AI"]
+    },
+    {
+        "id": "rag-langsmith",
+        "title": "RAG Systems in Production: From 40% Accuracy to 95% with LangSmith",
+        "date": "Feb 16, 2026",
+        "readTime": "20 min read",
+        "excerpt": "How to trace, evaluate, and optimize Retrieval-Augmented Generation pipelines for production deployment. Learn to transform RAG systems from demo magic to battle-tested production systems.",
+        "image": "./assets/images-rag-langsmith/cover_image_rag.png",
+        "link": "./blogs/rag-langsmith.html",
+        "featured": true,
+        "tags": ["RAG", "LangSmith", "LLMOps"]
+    }
+]
