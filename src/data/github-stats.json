@@ -3,7 +3,7 @@
   "displayName": "Lokeshwar Sikarwar",
   "memberSince": 2025,
   "followers": 1,
-  "publicRepositoryCount": 10,
+  "publicRepositoryCount": 11,
   "totalStars": 0,
   "totalForks": 0,
   "contributions": null,
@@ -27,40 +27,46 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 995871,
-      "percentage": 57.5,
+      "bytes": 1539054,
+      "percentage": 65.2,
       "color": "#3178C6"
     },
     {
       "name": "HTML",
-      "bytes": 263793,
-      "percentage": 15.2,
+      "bytes": 264288,
+      "percentage": 11.2,
       "color": "#E34C26"
     },
     {
-      "name": "JavaScript",
-      "bytes": 147651,
-      "percentage": 8.5,
-      "color": "#F1E05A"
+      "name": "CSS",
+      "bytes": 186677,
+      "percentage": 7.9,
+      "color": "#563D7C"
     },
     {
-      "name": "CSS",
-      "bytes": 127488,
-      "percentage": 7.3,
-      "color": "#563D7C"
+      "name": "JavaScript",
+      "bytes": 168755,
+      "percentage": 7.2,
+      "color": "#F1E05A"
     },
     {
       "name": "EJS",
       "bytes": 111935,
-      "percentage": 6.5,
+      "percentage": 4.7,
       "color": "hsl(286, 55%, 50%)"
     },
     {
       "name": "MDX",
       "bytes": 86226,
-      "percentage": 5,
+      "percentage": 3.7,
       "color": "hsl(233, 55%, 50%)"
+    },
+    {
+      "name": "Other",
+      "bytes": 2236,
+      "percentage": 0.1,
+      "color": "#8B949E"
     }
   ],
-  "generatedAt": "2026-12-08T15:14:34.190Z"
+  "generatedAt": "2026-12-10T08:51:41.787Z"
 }

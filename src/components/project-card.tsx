@@ -146,6 +146,7 @@ interface Props {
     type: string;
     href: string;
   }[];
+  status?: string;
   className?: string;
 }
 
@@ -160,6 +161,7 @@ export function ProjectCard({
   video,
   mediaAspectRatio,
   links,
+  status,
   className,
 }: Props) {
   const reduced = Boolean(useReducedMotion());
@@ -272,6 +274,11 @@ export function ProjectCard({
           <div className="flex flex-col gap-1">
             <h3 className="line-clamp-1 font-semibold text-base md:text-lg">{title}</h3>
             <time className="text-xs text-muted-foreground">{dates}</time>
+            {status ? (
+              <span className="mt-1 inline-flex w-fit max-w-full rounded-full border border-amber-500/45 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium leading-snug text-amber-800 dark:text-amber-200">
+                {status}
+              </span>
+            ) : null}
           </div>
           <Link
             href={href || "#"}

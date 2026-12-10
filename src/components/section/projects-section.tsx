@@ -51,6 +51,7 @@ export default function ProjectsSection() {
                                 video={project.video}
                                 mediaAspectRatio={project.mediaAspectRatio}
                                 links={project.links}
+                                status={"status" in project ? project.status : undefined}
                                 className="h-full"
                             />
                         </StaggerItem>

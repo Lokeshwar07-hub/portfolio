@@ -146,6 +146,40 @@ export const DATA = {
 
   projects: [
     {
+      title: "Orbitly",
+      href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/login",
+      dates: "2026",
+      active: true,
+      status: "In Progress — AI Integration in Development",
+      description:
+        "A multi-tenant project and task management platform built for organizations. Features role-based dashboards for Admins, Team Leads, and Employees, organization and department management, project access control, multi-assignee task management, Kanban boards, deadlines, and progress tracking.",
+      technologies: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+      ],
+      video: undefined,
+      links: [
+        {
+          type: "Live Demo",
+          href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/login",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "GitHub",
+          href: "https://github.com/Lokeshwar07-hub/orbitly",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/orbitly.png",
+      mediaAspectRatio: "16 / 9",
+    },
+    {
       title: "BilliBlogger",
       href: "https://github.com/Lokeshwar07-hub/billi-blogger",
       dates: "2026",

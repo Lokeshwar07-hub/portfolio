@@ -1,18 +1,10 @@
 {
   "username": "lokeshwarrrrr",
-  "totalSolved": 103,
-  "ranking": 1697291,
+  "totalSolved": 104,
+  "ranking": 1684139,
   "avatarUrl": "https://assets.leetcode.com/users/lokeshwarrrrr/avatar_1781161384.png",
-  "generatedAt": "2026-12-08T15:14:35.334Z",
+  "generatedAt": "2026-12-10T08:51:42.549Z",
   "activity": [
-    {
-      "date": "2025-12-09",
-      "count": 0
-    },
-    {
-      "date": "2025-12-10",
-      "count": 0
-    },
     {
       "date": "2025-12-11",
       "count": 0
@@ -1463,6 +1455,14 @@
     },
     {
       "date": "2026-12-08",
+      "count": 1
+    },
+    {
+      "date": "2026-12-09",
+      "count": 0
+    },
+    {
+      "date": "2026-12-10",
       "count": 0
     }
   ]
