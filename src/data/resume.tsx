@@ -190,6 +190,11 @@ export const DATA = {
       video: undefined,
       links: [
         {
+          type: "Live Demo",
+          href: "https://billi-blogger-1.onrender.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
           type: "Source",
           href: "https://github.com/Lokeshwar07-hub/billi-blogger",
           icon: <Icons.github className="size-3" />,
