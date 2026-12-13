@@ -167,7 +167,7 @@ export const DATA = {
       links: [
         {
           type: "Live Demo",
-          href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/login",
+          href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/",
           icon: <Icons.globe className="size-3" />,
         },
         {
