@@ -147,7 +147,7 @@ export const DATA = {
   projects: [
     {
       title: "Orbitly",
-      href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/login",
+      href: "https://frontend-snowy-three-9hf2nr6lbp.vercel.app/",
       dates: "2026",
       active: true,
       status: "In Progress — AI Integration in Development",
