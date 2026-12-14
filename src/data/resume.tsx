@@ -156,12 +156,13 @@ export const DATA = {
       technologies: [
         "React",
         "TypeScript",
-        "Vite",
-        "Tailwind CSS",
+        "RestAPI",
         "Node.js",
         "Express",
         "PostgreSQL",
         "Prisma",
+        "Redis",
+        "Docker",
       ],
       video: undefined,
       links: [
@@ -186,7 +187,7 @@ export const DATA = {
       active: true,
       description:
         "Full-stack blogging platform built with Node.js and Express where users can create and manage blog posts, upload images, and work with persistent MongoDB data.",
-      technologies: ["Node.js", "Express.js", "MongoDB", "EJS", "Cloudinary"],
+      technologies: ["Node.js", "Express.js", "MongoDB","RestAPI", "EJS", "Cloudinary","Jwt Auth"],
       video: undefined,
       links: [
         {
