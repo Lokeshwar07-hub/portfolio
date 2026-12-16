@@ -187,7 +187,7 @@ export const DATA = {
       active: true,
       description:
         "Full-stack blogging platform built with Node.js and Express where users can create and manage blog posts, upload images, and work with persistent MongoDB data.",
-      technologies: ["Node.js", "Express.js", "MongoDB","RestAPI", "EJS", "Cloudinary","Jwt Auth"],
+      technologies: ["Node.js", "Express.js", "MongoDB", "RestAPI", "EJS", "Cloudinary", "Jwt Auth"],
       video: undefined,
       links: [
         {
@@ -202,6 +202,30 @@ export const DATA = {
         },
       ],
       image: "/billiblogger.png",
+      mediaAspectRatio: "16 / 9",
+    },
+    {
+      title: "url-shortner",
+      href: "https://github.com/Lokeshwar07-hub/URL-Shortner",
+      dates: "2025",
+      active: true,
+      description:
+        "A full-stack URL shortening platform built with Node.js and Express that allows users to create, manage, and track shortened URLs with secure authentication, click analytics, and persistent MongoDB storage.",
+      technologies: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "EJS", "Cloudflare Workers", "Wrangler"],
+      video: undefined,
+      links: [
+        {
+          type: "Live Demo",
+          href: "https://url-shortener.lokeshwar07.workers.dev/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Lokeshwar07-hub/URL-Shortner",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/url-shortner.png",
       mediaAspectRatio: "16 / 9",
     },
     {
